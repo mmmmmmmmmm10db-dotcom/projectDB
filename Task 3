@@ -1,0 +1,35 @@
+CREATE DATABASE ClinicManagement;
+go
+
+USE ClinicManagement;
+
+CREATE TABLE Department (
+    department_id INT IDENTITY(1,1) PRIMARY KEY,
+    department_name VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE Patient (
+    patient_id INT IDENTITY(1,1) PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    date_of_birth DATE,
+    phone VARCHAR(20),
+    email VARCHAR(100) UNIQUE,
+    address VARCHAR(200),
+    medical_history VARCHAR(500)
+);
+
+CREATE TABLE Prescription (
+    prescription_id INT IDENTITY(1,1) PRIMARY KEY,
+    appointment_id INT NOT NULL UNIQUE,
+    FOREIGN KEY (appointment_id) REFERENCES Appointment(appointment_id)
+);
+
+CREATE TABLE Prescription_Medication (
+    prescription_id INT NOT NULL,
+    medication_name VARCHAR(100) NOT NULL,
+    dosage VARCHAR(50) NOT NULL,
+    duration VARCHAR(50) NOT NULL,
+    PRIMARY KEY (prescription_id, medication_name),
+    FOREIGN KEY (prescription_id) REFERENCES Prescription(prescription_id)
+        ON DELETE CASCADE
+);
