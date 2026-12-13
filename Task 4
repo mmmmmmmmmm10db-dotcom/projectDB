@@ -52,4 +52,4 @@ SELECT
 FROM Doctor
 LEFT JOIN Appointment
 ON Doctor.doctor_id = Appointment.doctor_id
-GROUP BY Doctor.doctor_id, Doctor.full_name;                                                                                               عاوزك تترجملي الكود ده ل عربي بحيث اكتبه انا بايدي
+GROUP BY Doctor.doctor_id, Doctor.full_name;                                     
