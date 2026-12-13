@@ -1,0 +1,55 @@
+-- 1. Create Doctor Table
+CREATE TABLE Doctor (
+    doctor_id INT PRIMARY KEY IDENTITY(1,1),
+    full_name VARCHAR(100) NOT NULL,
+    phone VARCHAR(20),
+    specialization VARCHAR(100),
+    department_id INT,
+    FOREIGN KEY (department_id) REFERENCES Department(department_id)
+);
+
+-- 2. Insert Doctors
+INSERT INTO Doctor (full_name, phone, specialization, department_id)
+VALUES
+('Mohamed Khalid', '01011111111', 'Heart Specialist', 1),
+('Taha Abdelhady', '01022222222', 'Dentist', 2),
+('Goda Ali', '01033333333', 'Children Doctor', 3);
+
+-- 3. Display All Doctors
+SELECT * FROM Doctor;
+
+-- 4. Search and Filter Doctors
+SELECT *
+FROM Doctor
+WHERE specialization = 'Dentist';
+
+-- 5. Order Doctors by Name
+SELECT *
+FROM Doctor
+ORDER BY full_name;
+
+-- 6. Display Doctors with Their Departments
+SELECT
+    Doctor.full_name AS DoctorName,
+    Department.department_name
+FROM Doctor
+INNER JOIN Department
+ON Doctor.department_id = Department.department_id;
+
+-- 7. Display Doctors with Their Appointments
+SELECT
+    Doctor.full_name AS DoctorName,
+    Appointment.appointment_datetime,
+    Appointment.status
+FROM Doctor
+INNER JOIN Appointment
+ON Doctor.doctor_id = Appointment.doctor_id;
+
+-- 8. Count Appointments for Each Doctor
+SELECT
+    Doctor.full_name AS DoctorName,
+    COUNT(Appointment.appointment_id) AS TotalAppointments
+FROM Doctor
+LEFT JOIN Appointment
+ON Doctor.doctor_id = Appointment.doctor_id
+GROUP BY Doctor.doctor_id, Doctor.full_name;                                                                                               عاوزك تترجملي الكود ده ل عربي بحيث اكتبه انا بايدي
